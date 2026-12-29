@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية خاصة لـ ديالا | 01.01</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tajawal & Amiri for elegant Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti for celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Custom Fonts & Base Styling */
+        :root {
+            --bg-cream: #FFF8F9;
+            --blush-pink: #FADADD;
+            --dusty-rose: #D98A9C;
+            --deep-rose: #A65E70;
+            --rose-gold: #D4AF37;
+            --gold-soft: #E5C1B5;
+            --flutter-yellow: #FFF6CC;
+            --flutter-yellow-border: #F5E09B;
+        }
+        /* Fluttershy Pastel Yellow & Pink Aesthetic Frame */
+        .fluttershy-frame {
+            background: linear-gradient(135deg, #FFFDF0 0%, #FFF5F7 100%);
+            border: 2px solid #F5D5E0;
+            box-shadow: 0 10px 28px rgba(245, 224, 155, 0.35), 0 4px 14px rgba(217, 138, 156, 0.18);
+            position: relative;
+        }
+        .fluttershy-avatar-ring {
+            background: linear-gradient(135deg, #FFF0A5 0%, #FADADD 50%, #F7B6C8 100%);
+            padding: 4px;
+            box-shadow: 0 6px 20px rgba(217, 138, 156, 0.25);
+        }
+        /* Falling Rose Petals */
+        .rose-petal {
+            position: fixed;
+            top: -30px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.75;
+            animation: petalFall linear infinite;
+        }
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-30px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.85; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(105vh) translateX(60px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* Decorative Corner Roses */
+        .corner-rose {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+            filter: drop-shadow(0 4px 8px rgba(200, 109, 132, 0.18));
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #FFF5F7 0%, #FCE7EC 50%, #F9F1F3 100%);
+            color: #4A3138;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-serif-ar {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 12px 35px rgba(217, 138, 156, 0.14);
+        }
+
+        /* Floating Petals / Sparkles Background */
+        .bg-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Glowing Button Animation */
+        .glow-btn {
+            background: linear-gradient(135deg, #E295A7 0%, #C86D84 100%);
+            box-shadow: 0 8px 25px rgba(200, 109, 132, 0.35);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(30deg);
+            animation: shimmer 3.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+
+        .glow-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Cover Reveal Transition */
+        #welcome-cover {
+            transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+        }
+        #welcome-cover.hidden-cover {
+            opacity: 0;
+            transform: scale(1.06);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Interactive Birthday Cake CSS */
+        .cake-container {
+            position: relative;
+            width: 200px;
+            height: 170px;
+            margin: 0 auto;
+        }
+
+        .candle {
+            position: relative;
+            width: 12px;
+            height: 44px;
+            background: repeating-linear-gradient(
+                45deg,
+                #fff,
+                #fff 5px,
+                #f8c2cc 5px,
+                #f8c2cc 10px
+            );
+            border-radius: 4px;
+            box-shadow: inset -2px 0 3px rgba(0,0,0,0.08);
+        }
+
+        .flame {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(ellipse at bottom, #FFF 0%, #FFE066 35%, #FF9F1C 75%, rgba(255,159,28,0) 100%);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 12px #FFD166, 0 0 24px #FF9F1C;
+            animation: flicker 0.18s infinite alternate ease-in-out;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.2);
+            pointer-events: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            100% { transform: translateX(-50%) scale(1.08, 0.92) rotate(2deg); }
+        }
+
+        .smoke {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: rgba(180, 180, 180, 0.6);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke.rising {
+            animation: smokeRise 1.5s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% { transform: translate(-50%, 0) scale(0.6); opacity: 0.8; }
+            100% { transform: translate(-50%, -45px) scale(2.4); opacity: 0; }
+        }
+
+        /* Envelope Interaction */
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            height: 210px;
+            background: #F4C4CF;
+            border-radius: 12px;
+            margin: 0 auto;
+            box-shadow: 0 15px 35px rgba(166, 94, 112, 0.22);
+            transition: transform 0.4s ease;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 112px solid #EBA9B8;
+            transform-origin: top center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+            z-index: 4;
+            border-radius: 12px 12px 0 0;
+        }
+
+        @media (max-width: 360px) {
+            .envelope { max-width: 280px; }
+            .envelope-flap {
+                border-left-width: 140px;
+                border-right-width: 140px;
+            }
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #F6CDD6 0%, #EEB5C2 100%);
+            clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+            border-radius: 0 0 12px 12px;
+            z-index: 3;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #E8C396 0%, #C59B6D 100%);
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(166, 94, 112, 0.3), inset 0 2px 4px rgba(255,255,255,0.5);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .letter-paper {
+            position: absolute;
+            bottom: 12px;
+            left: 5%;
+            width: 90%;
+            height: 185px;
+            background: #FFFDFD;
+            border-radius: 10px;
+            padding: 18px 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            z-index: 2;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.5s ease;
+            border: 1px solid #F6E1E6;
+            overflow: hidden;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope.open .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        .envelope.open .letter-paper {
+            transform: translateY(-115px);
+            z-index: 6;
+            height: 235px;
+            box-shadow: 0 18px 40px rgba(166, 94, 112, 0.22);
+        }
+
+        /* 3D Flip Cards for Future Memories */
+        .flip-card {
+            perspective: 1000px;
+            height: 145px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .flip-card-front {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px dashed #E295A7;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #FCE4EA 0%, #F7D1DA 100%);
+            border: 1px solid #E295A7;
+            transform: rotateY(180deg);
+            color: #5C3742;
+        }
+
+        /* Subtle Fade-in on Scroll/Reveal */
+        .fade-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Floating Sparkles & Petals Background Container -->
+    <div id="particles-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Decorative Fixed Corner Pink Roses -->
+    <svg class="fixed top-2 right-2 w-20 h-20 opacity-75 pointer-events-none z-0" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="24" fill="#FADADD"/>
+        <path d="M50 28 C64 28, 74 38, 72 52 C70 66, 56 74, 44 70 C30 66, 26 52, 32 40 C36 32, 42 28, 50 28 Z" fill="#F4B6C6"/>
+        <path d="M50 36 C59 36, 65 42, 63 51 C61 60, 52 64, 44 61 C36 58, 35 49, 40 42 C43 38, 46 36, 50 36 Z" fill="#E295A7"/>
+        <path d="M50 43 C54 43, 57 46, 56 50 C55 54, 50 56, 46 54 C43 52, 43 47, 46 45 Z" fill="#C86D84"/>
+        <path d="M24 58 C14 54, 10 42, 20 38 C26 44, 28 52, 24 58 Z" fill="#B8D8BA" opacity="0.85"/>
+        <path d="M76 42 C86 38, 90 50, 80 56 C74 52, 72 46, 76 42 Z" fill="#B8D8BA" opacity="0.85"/>
+    </svg>
+    <svg class="fixed bottom-2 left-2 w-24 h-24 opacity-70 pointer-events-none z-0" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="26" fill="#FCE4EA"/>
+        <path d="M50 24 C66 24, 76 36, 74 52 C72 68, 56 76, 42 72 C28 68, 24 52, 30 38 C34 29, 42 24, 50 24 Z" fill="#F4B6C6"/>
+        <path d="M50 34 C60 34, 67 41, 65 51 C63 61, 52 66, 43 62 C34 58, 33 48, 39 40 C42 36, 46 34, 50 34 Z" fill="#E295A7"/>
+        <path d="M50 43 C55 43, 58 46, 57 51 C56 55, 51 57, 46 55 C42 53, 42 47, 46 44 Z" fill="#C86D84"/>
+        <path d="M22 66 C12 62, 8 48, 18 44 C26 50, 28 58, 22 66 Z" fill="#B8D8BA" opacity="0.85"/>
+    </svg>
+
+    <!-- 1. FULL-SCREEN WELCOME / GIFT COVER -->
+    <div id="welcome-cover" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#FFF5F7] via-[#FCE7EC] to-[#FFF6CC]/60">
+        <div class="glass-card rounded-[2rem] p-8 sm:p-10 max-w-sm w-full relative overflow-hidden">
+            <!-- Subtle Gold Top Accent -->
+            <div class="w-16 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto mb-5 opacity-70"></div>
+
+            <!-- Corner Mini Pink Roses inside Cover Card -->
+            <span class="corner-rose top-3 right-4 text-xl">🌸</span>
+            <span class="corner-rose top-3 left-4 text-xl">🌹</span>
+
+            <!-- Fluttershy-Inspired Frame on Cover -->
+            <div class="w-28 h-28 mx-auto mb-5 rounded-full fluttershy-avatar-ring relative flex items-center justify-center">
+                <div class="w-full h-full rounded-full bg-[#FFFDF0] overflow-hidden flex items-center justify-center border-2 border-white">
+                    <!-- Detailed Inline SVG Illustration of Fluttershy -->
+                    <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="fsBgCover" cx="50%" cy="45%" r="60%">
+                                <stop offset="0%" stop-color="#FFFDF2"/>
+                                <stop offset="100%" stop-color="#FCE7F0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="200" height="200" fill="url(#fsBgCover)"/>
+                        <!-- Back flowing pink mane -->
+                        <path d="M22,125 C12,75 45,25 100,25 C148,25 176,60 172,115 C168,145 152,165 135,175 L125,155 L42,155 Z" fill="#F6A6C1" stroke="#E07EA2" stroke-width="3.5" stroke-linejoin="round"/>
+                        <!-- Cute small ears -->
+                        <path d="M132,76 C142,46 164,42 162,74 C161,88 152,98 142,102 Z" fill="#FDF3B8" stroke="#E3C86B" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M140,78 C146,58 156,56 155,76 C154,84 148,90 143,92 Z" fill="#F9E38E"/>
+                        <!-- Butter-yellow face/head -->
+                        <path d="M55,112 C52,72 78,48 112,50 C142,52 156,78 154,116 C152,148 134,170 104,172 C74,174 58,150 55,112 Z" fill="#FDF3B8" stroke="#E3C86B" stroke-width="3.5"/>
+                        <!-- Soft blush cheeks -->
+                        <ellipse cx="74" cy="134" rx="11" ry="6" fill="#F9B8C9" opacity="0.65"/>
+                        <ellipse cx="136" cy="134" rx="11" ry="6" fill="#F9B8C9" opacity="0.65"/>
+                        <!-- Left Eye (Teal-blue with sparkle & eyelashes) -->
+                        <g>
+                            <ellipse cx="83" cy="112" rx="14" ry="20" fill="#FFFFFF" stroke="#4A3138" stroke-width="2.5"/>
+                            <ellipse cx="86" cy="114" rx="10" ry="15" fill="#2A9D8F"/>
+                            <ellipse cx="87" cy="115" rx="7" ry="11" fill="#1D5B54"/>
+                            <ellipse cx="87" cy="114" rx="4.5" ry="7.5" fill="#111111"/>
+                            <circle cx="81" cy="105" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="91" cy="121" r="2.2" fill="#FFFFFF"/>
+                            <!-- Eyelashes -->
+                            <path d="M69,106 C65,103 63,101 62,99 M71,111 C66,110 64,109 62,108 M73,116 C68,116 66,116 64,115" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                        <!-- Right Eye (Teal-blue with sparkle & eyelashes) -->
+                        <g>
+                            <ellipse cx="127" cy="112" rx="14" ry="20" fill="#FFFFFF" stroke="#4A3138" stroke-width="2.5"/>
+                            <ellipse cx="124" cy="114" rx="10" ry="15" fill="#2A9D8F"/>
+                            <ellipse cx="123" cy="115" rx="7" ry="11" fill="#1D5B54"/>
+                            <ellipse cx="123" cy="114" rx="4.5" ry="7.5" fill="#111111"/>
+                            <circle cx="119" cy="105" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="129" cy="121" r="2.2" fill="#FFFFFF"/>
+                            <!-- Eyelashes -->
+                            <path d="M141,106 C145,103 147,101 148,99 M139,111 C144,110 146,109 148,108 M137,116 C142,116 144,116 146,115" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                        <!-- Tiny cute nose -->
+                        <path d="M101,134 Q103,132 105,134 M109,134 Q111,132 113,134" stroke="#E3C86B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <!-- Gentle sweet smile -->
+                        <path d="M92,146 Q105,157 118,146" stroke="#C99E42" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <!-- Front curved pastel pink mane swoosh -->
+                        <path d="M126,50 C96,20 42,32 30,84 C20,126 30,152 46,162 C62,172 78,158 72,142 C68,132 54,132 50,142 C44,126 48,88 74,70 C92,58 110,60 128,72 C136,78 144,68 126,50 Z" fill="#F9B4CB" stroke="#E07EA2" stroke-width="3.5" stroke-linejoin="round"/>
+                        <!-- Mane highlight lines -->
+                        <path d="M96,42 C72,42 52,58 44,82" stroke="#FCD4E1" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <!-- Tiny cute hooves/paws peeking over the bottom -->
+                        <path d="M68,195 C68,172 80,166 90,166 C98,166 102,176 102,195 Z" fill="#FDF3B8" stroke="#E3C86B" stroke-width="3.5"/>
+                        <path d="M108,195 C108,176 112,166 120,166 C130,166 142,172 142,195 Z" fill="#FDF3B8" stroke="#E3C86B" stroke-width="3.5"/>
+                    </svg>
+                </div>
+                <span class="absolute -bottom-1 -right-1 text-xl drop-shadow">🌷</span>
+                <span class="absolute -top-1 -left-1 text-lg drop-shadow">🦋</span>
+            </div>
+
+            <p class="text-xs tracking-widest uppercase text-[#A65E70] font-semibold mb-2">01 . 01 . 2027</p>
+            <h1 class="font-serif-ar text-4xl sm:text-5xl font-bold text-[#4A3138] mb-3">
+                هدية خاصة لـ ديالا
+            </h1>
+            <p class="text-sm text-[#7A5661] leading-relaxed mb-8">
+                هدية خاصة من صديقتكِ كيندال بمناسبة يوم ميلادك وبداية السنة الجديدة ✨
+            </p>
+
+            <button id="open-gift-btn" class="glow-btn w-full py-4 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-2 cursor-pointer">
+                <span>افتحي هديتك</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN GIFT CONTENT -->
+    <main id="main-content" class="relative z-10 max-w-md mx-auto px-4 py-10 space-y-10 pb-20">
+        
+        <!-- Header Banner -->
+        <header class="text-center pt-4 fade-section">
+            <span class="inline-block px-4 py-1 rounded-full bg-white/70 border border-pink-200 text-xs font-bold text-[#C86D84] shadow-sm mb-3">
+                إصدار خاص • 1 يناير 🎂🌷
+            </span>
+            <h2 class="font-serif-ar text-4xl font-bold text-[#4A3138]">
+                كل عام وأنتِ بخير <span class="text-[#C86D84]">يا ديالا</span>
+            </h2>
+            <p class="text-sm text-[#7A5661] mt-2">بداية سنة جديدة تشبه لطفك وجمال حضورك</p>
+        </header>
+
+        <!-- Fluttershy Cute Card Above Cake -->
+        <section class="fluttershy-frame rounded-[2rem] p-5 text-center fade-section">
+            <span class="corner-rose -top-3 right-5 text-2xl">🌹</span>
+            <span class="corner-rose -top-3 left-5 text-2xl">🌸</span>
+            <div class="flex flex-col items-center gap-3">
+                <div class="w-32 h-32 rounded-full fluttershy-avatar-ring overflow-hidden">
+                    <!-- Detailed Inline SVG Illustration of Fluttershy -->
+                    <svg viewBox="0 0 200 200" class="w-full h-full rounded-full border-2 border-white" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="fsBgCard" cx="50%" cy="45%" r="60%">
+                                <stop offset="0%" stop-color="#FFFDF2"/>
+                                <stop offset="100%" stop-color="#FCE7F0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="200" height="200" fill="url(#fsBgCard)"/>
+                        <!-- Back flowing pink mane -->
+                        <path d="M22,125 C12,75 45,25 100,25 C148,25 176,60 172,115 C168,145 152,165 135,175 L125,155 L42,155 Z" fill="#F6A6C1" stroke="#E07EA2" stroke-width="3.5" stroke-linejoin="round"/>
+                        <!-- Cute small ears -->
+                        <path d="M132,76 C142,46 164,42 162,74 C161,88 152,98 142,102 Z" fill="#FDF3B8" stroke="#E3C86B" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M140,78 C146,58 156,56 155,76 C154,84 148,90 143,92 Z" fill="#F9E38E"/>
+                        <!-- Butter-yellow face/head -->
+                        <path d="M55,112 C52,72 78,48 112,50 C142,52 156,78 154,116 C152,148 134,170 104,172 C74,174 58,150 55,112 Z" fill="#FDF3B8" stroke="#E3C86B" stroke-width="3.5"/>
+                        <!-- Soft blush cheeks -->
+                        <ellipse cx="74" cy="134" rx="11" ry="6" fill="#F9B8C9" opacity="0.65"/>
+                        <ellipse cx="136" cy="134" rx="11" ry="6" fill="#F9B8C9" opacity="0.65"/>
+                        <!-- Left Eye (Teal-blue with sparkle & eyelashes) -->
+                        <g>
+                            <ellipse cx="83" cy="112" rx="14" ry="20" fill="#FFFFFF" stroke="#4A3138" stroke-width="2.5"/>
+                            <ellipse cx="86" cy="114" rx="10" ry="15" fill="#2A9D8F"/>
+                            <ellipse cx="87" cy="115" rx="7" ry="11" fill="#1D5B54"/>
+                            <ellipse cx="87" cy="114" rx="4.5" ry="7.5" fill="#111111"/>
+                            <circle cx="81" cy="105" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="91" cy="121" r="2.2" fill="#FFFFFF"/>
+                            <path d="M69,106 C65,103 63,101 62,99 M71,111 C66,110 64,109 62,108 M73,116 C68,116 66,116 64,115" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                        <!-- Right Eye (Teal-blue with sparkle & eyelashes) -->
+                        <g>
+                            <ellipse cx="127" cy="112" rx="14" ry="20" fill="#FFFFFF" stroke="#4A3138" stroke-width="2.5"/>
+                            <ellipse cx="124" cy="114" rx="10" ry="15" fill="#2A9D8F"/>
+                            <ellipse cx="123" cy="115" rx="7" ry="11" fill="#1D5B54"/>
+                            <ellipse cx="123" cy="114" rx="4.5" ry="7.5" fill="#111111"/>
+                            <circle cx="119" cy="105" r="4.5" fill="#FFFFFF"/>
+                            <circle cx="129" cy="121" r="2.2" fill="#FFFFFF"/>
+                            <path d="M141,106 C145,103 147,101 148,99 M139,111 C144,110 146,109 148,108 M137,116 C142,116 144,116 146,115" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                        <!-- Tiny cute nose -->
+                        <path d="M101,134 Q103,132 105,134 M109,134 Q111,132 113,134" stroke="#E3C86B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <!-- Gentle sweet smile -->
+                        <path d="M92,146 Q105,157 118,146" stroke="#C99E42" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <!-- Front curved pastel pink mane swoosh -->
+                        <path d="M126,50 C96,20 42,32 30,84 C20,126 30,152 46,162 C62,172 78,158 72,142 C68,132 54,132 50,142 C44,126 48,88 74,70 C92,58 110,60 128,72 C136,78 144,68 126,50 Z" fill="#F9B4CB" stroke="#E07EA2" stroke-width="3.5" stroke-linejoin="round"/>
+                        <!-- Mane highlight lines -->
+                        <path d="M96,42 C72,42 52,58 44,82" stroke="#FCD4E1" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <!-- Tiny cute hooves/paws peeking over the bottom -->
+                        <path d="M68,195 C68,172 80,166 90,166 C98,166 102,176 102,195 Z" fill="#FDF3B8" stroke="#E3C86B" stroke-width="3.5"/>
+                        <path d="M108,195 C108,176 112,166 120,166 C130,166 142,172 142,195 Z" fill="#FDF3B8" stroke="#E3C86B" stroke-width="3.5"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="font-serif-ar text-xl font-bold text-[#4A3138]">أحلى يوم ميلاد لألطف ديالا</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INTERACTIVE BIRTHDAY CAKE SECTION -->
+        <section class="glass-card rounded-[2rem] p-6 text-center fade-section">
+            <h3 class="font-serif-ar text-2xl font-bold text-[#4A3138] mb-1">كيكة ميلادك</h3>
+            <p id="cake-subtitle" class="text-xs text-[#8C6672] mb-6">غمضي عيونك، تمني أمنية حلوة لسنتك الجديدة، واضغطي الزر</p>
+
+            <!-- Stylized Pink Cake -->
+            <div class="cake-container mb-6 flex flex-col items-center justify-end">
+                <!-- Candles Row -->
+                <div class="flex gap-5 mb-[-4px] z-10">
+                    <div class="candle">
+                        <div class="flame"></div>
+                        <div class="smoke"></div>
+                    </div>
+                    <div class="candle" style="height: 52px;">
+                        <div class="flame"></div>
+                        <div class="smoke"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                        <div class="smoke"></div>
+                    </div>
+                </div>
+
+                <!-- Top Cake Layer -->
+                <div class="w-32 h-12 bg-gradient-to-b from-[#FCE4EA] to-[#F3BFC9] rounded-t-2xl relative shadow-inner border-b-2 border-[#E9A9B7]">
+                    <!-- Icing Drips -->
+                    <div class="absolute -bottom-2 left-3 w-4 h-4 bg-[#FCE4EA] rounded-full"></div>
+                    <div class="absolute -bottom-3 left-11 w-5 h-5 bg-[#FCE4EA] rounded-full"></div>
+                    <div class="absolute -bottom-2 right-5 w-4 h-4 bg-[#FCE4EA] rounded-full"></div>
+                </div>
+
+                <!-- Bottom Cake Layer -->
+                <div class="w-44 h-16 bg-gradient-to-b from-[#F5C6D0] to-[#E59FB0] rounded-t-xl rounded-b-lg relative shadow-md flex items-center justify-center">
+                    <div class="flex gap-2">
+                        <span class="w-2 h-2 rounded-full bg-white/80"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#D4AF37]/70"></span>
+                        <span class="w-2 h-2 rounded-full bg-white/80"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#D4AF37]/70"></span>
+                        <span class="w-2 h-2 rounded-full bg-white/80"></span>
+                    </div>
+                </div>
+
+                <!-- Cake Plate -->
+                <div class="w-52 h-3 bg-gradient-to-r from-[#E8D5DB] via-white to-[#E8D5DB] rounded-full shadow-sm mt-[-2px]"></div>
+            </div>
+
+            <button id="blow-candles-btn" class="glow-btn px-7 py-3.5 rounded-2xl text-white font-bold text-sm cursor-pointer">
+                اطفي الشموع وتمني أمنية ✨
+            </button>
+        </section>
+
+        <!-- 3. INTERACTIVE ENVELOPE (MESSAGE) -->
+        <section class="fade-section pt-4">
+            <div class="text-center mb-20">
+                <h3 class="font-serif-ar text-2xl font-bold text-[#4A3138]">رسالة لكِ</h3>
+                <p id="envelope-hint" class="text-xs text-[#8C6672] mt-1">اضغطي على الظرف المختوم لفتحه</p>
+            </div>
+
+            <div class="envelope-wrapper py-4" id="envelope-trigger">
+                <div class="envelope" id="envelope">
+                    <!-- Flap -->
+                    <div class="envelope-flap"></div>
+                    
+                    <!-- Wax Seal -->
+                    <div class="wax-seal">
+                        <svg class="w-5 h-5 text-white drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Letter inside -->
+                    <div class="letter-paper flex flex-col justify-between text-center">
+                        <div>
+                            <p class="font-serif-ar text-lg font-bold text-[#C86D84] mb-2">عزيزتي ديالا،</p>
+                            <p class="text-[13px] leading-7 text-[#4A3138] font-medium">
+                                كل عام وأنتِ بخير يا ديالا، وبداية سنة حلوة عليكِ. صحيح ما بيننا مواقف كثيرة للحين، بس وجودكِ لحاله يصنع فرق، ويارب تكون 1/1 بداية لأيام ألطف ومواقف نضحك عليها كثير.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-pink-100 mt-2">
+                            <span class="text-xs text-[#A65E70] font-serif-ar font-bold">من صديقتكِ كيندال • 01.01</span>
+                        </div>
+                    </div>
+
+                    <!-- Front Pocket -->
+                    <div class="envelope-pocket"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ending Bold Phrase Card -->
+        <section class="glass-card rounded-[2rem] p-7 text-center fade-section border-2 border-pink-200/80 shadow-lg">
+            <p class="font-serif-ar text-3xl sm:text-4xl font-bold text-[#C86D84] tracking-wide drop-shadow-sm">
+                تباً للي ما يعايدك
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-[#A65E70]/80 pt-2">
+            صُنع بكل حب لـ ديالا • من صديقتكِ كيندال • 01.01.2027
+        </footer>
+    </main>
+
+    <script>
+        // 1. Generate Soft Floating Petals & Sparkles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const symbols = ['✨', '🌸', '🌹', '🦋', '·', '✦', '💕'];
+            const count = 24;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'bg-particle';
+                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 12 + 10) + 'px';
+                el.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+
+            // Falling SVG Rose Petals
+            const petalCount = 12;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'rose-petal';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 6 + 7) + 's';
+                petal.style.animationDelay = (Math.random() * 8) + 's';
+                const size = Math.floor(Math.random() * 10) + 14;
+                const color = i % 2 === 0 ? '#F4B6C6' : (i % 3 === 0 ? '#FADADD' : '#FFF0A5');
+                petal.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C16 6 20 10 20 14C20 18.4 16.4 22 12 22C7.6 22 4 18.4 4 14C4 10 8 6 12 2Z"/></svg>`;
+                container.appendChild(petal);
+            }
+        }
+
+        // Rose-Gold & Pink Confetti Helper
+        function fireRoseConfetti(originY = 0.6) {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 75,
+                    spread: 70,
+                    origin: { y: originY },
+                    colors: ['#FADADD', '#D98A9C', '#E295A7', '#D4AF37', '#FFFFFF']
+                });
+            }
+        }
+
+        // 2. Open Gift Cover Logic
+        const openGiftBtn = document.getElementById('open-gift-btn');
+        const welcomeCover = document.getElementById('welcome-cover');
+        const fadeSections = document.querySelectorAll('.fade-section');
+
+        openGiftBtn.addEventListener('click', () => {
+            welcomeCover.classList.add('hidden-cover');
+            fireRoseConfetti(0.5);
+
+            // Stagger reveal main sections smoothly
+            fadeSections.forEach((sec, index) => {
+                setTimeout(() => {
+                    sec.classList.add('visible');
+                }, 250 + (index * 160));
+            });
+        });
+
+        // 3. Interactive Cake Candles
+        const blowBtn = document.getElementById('blow-candles-btn');
+        const flames = document.querySelectorAll('.flame');
+        const smokes = document.querySelectorAll('.smoke');
+        const cakeSubtitle = document.getElementById('cake-subtitle');
+        let candlesBlown = false;
+
+        blowBtn.addEventListener('click', () => {
+            if (!candlesBlown) {
+                flames.forEach(f => f.classList.add('out'));
+                smokes.forEach(s => {
+                    s.classList.remove('rising');
+                    void s.offsetWidth; // trigger reflow
+                    s.classList.add('rising');
+                });
+                fireRoseConfetti(0.4);
+                blowBtn.innerText = 'يارب تتحقق كل أمنياتك! 🎉';
+                blowBtn.style.background = 'linear-gradient(135deg, #D4AF37 0%, #B89328 100%)';
+                cakeSubtitle.innerText = 'كل عام وأنتِ بخير يا ديالا، سنة سعيدة عليكِ! ✨';
+                candlesBlown = true;
+            } else {
+                // Allow relighting for fun
+                flames.forEach(f => f.classList.remove('out'));
+                blowBtn.innerText = 'اطفي الشموع وتمني أمنية ✨';
+                blowBtn.style.background = '';
+                cakeSubtitle.innerText = 'غمضي عيونك، تمني أمنية حلوة لسنتك الجديدة، واضغطي الزر';
+                candlesBlown = false;
+            }
+        });
+
+        // 4. Interactive Envelope Toggle
+        const envelopeTrigger = document.getElementById('envelope-trigger');
+        const envelope = document.getElementById('envelope');
+        const envelopeHint = document.getElementById('envelope-hint');
+
+        envelopeTrigger.addEventListener('click', () => {
+            envelope.classList.toggle('open');
+            if (envelope.classList.contains('open')) {
+                envelopeHint.innerText = 'اضغطي مرة ثانية لإغلاق الظرف';
+            } else {
+                envelopeHint.innerText = 'اضغطي على الظرف المختوم لفتحه';
+            }
+        });
+
+        // Init particles on load
+        window.onload = () => {
+            createParticles();
+        };
+    </script>
+</body>
+</html>
